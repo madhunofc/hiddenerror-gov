@@ -1,0 +1,14 @@
+# hiddenerror.com: a static site (public/) served as Cloudflare Worker static assets. No server code.
+# Deploy from this folder: npx wrangler deploy
+name = "hiddenerror"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "hiddenerror.com", custom_domain = true },
+  { pattern = "www.hiddenerror.com", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"

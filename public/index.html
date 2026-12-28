@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hiddenerror · AI for City Hall, owned by City Hall</title>
+  <meta name="description" content="Private, fine-tuned AI models that run inside government servers to verify land deeds, check titles and approve permits, without citizen records ever leaving the agency.">
+  <link rel="canonical" href="https://hiddenerror.com/">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hiddenerror.com/">
+  <meta property="og:title" content="hiddenerror · AI for City Hall, owned by City Hall">
+  <meta property="og:description" content="Private AI inside government servers for land deeds, title checks and permits. Citizen records never leave the agency.">
+  <meta property="og:image" content="https://hiddenerror.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@madhucoder3">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="/" aria-label="hiddenerror home"><img src="/icon.svg" alt="" width="22" height="22"><span>hiddenerror</span></a>
+      <nav aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#how">How it works</a>
+        <a href="#trust">Security</a>
+        <a href="#founder">Founder</a>
+      </nav>
+      <a class="btn btn-lit btn-sm" href="#pilot">Book a pilot</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Own your intelligence</p>
+        <h1>AI for City Hall.<br>Owned by City Hall.</h1>
+        <p class="sub">We deploy private, fine-tuned AI models inside government servers to automate land deed verification, title checks and permit approvals, without citizen records ever leaving the agency.</p>
+        <div class="actions">
+          <a class="btn btn-lit" href="#pilot">Book a pilot <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="#how">See how it works</a>
+        </div>
+        <p class="cmd"><span class="prompt">&gt;</span> data sent outside the agency: <span class="lit">0 bytes</span></p>
+      </div>
+      <div class="pattern" aria-hidden="true"></div>
+    </section>
+
+    <section id="problem" class="section">
+      <div class="wrap">
+        <h2>Why land and permit files stall</h2>
+        <div class="panels three">
+          <article class="panel">
+            <p class="num">01</p>
+            <h3>Records can't leave</h3>
+            <p>Data-sovereignty and privacy rules stop agencies from sending deeds and citizen records to outside AI APIs. So the AI never arrives.</p>
+          </article>
+          <article class="panel">
+            <p class="num">02</p>
+            <h3>Generic models miss local law</h3>
+            <p>Off-the-shelf models don't know state rules, local circulars or registry practice, and they misread old, scanned, handwritten filings.</p>
+          </article>
+          <article class="panel">
+            <p class="num">03</p>
+            <h3>Checks are still manual</h3>
+            <p>Officers compare survey numbers, title chains and encumbrances by hand. One mismatch or missing page can hold a file for weeks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap split">
+        <div>
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li><span class="num">01</span><div><h3>Install inside the agency</h3><p>Open-weight models run on the agency's own servers. No external API calls, no shared cloud.</p></div></li>
+            <li><span class="num">02</span><div><h3>Fine-tune on local rules</h3><p>Trained on the state's statutes, circulars and registry practice, so it reads files the way your officers do.</p></div></li>
+            <li><span class="num">03</span><div><h3>Check every file</h3><p>Deeds, title chains, encumbrance records and permit applications, including messy scans.</p></div></li>
+            <li><span class="num">04</span><div><h3>Flag with exact citations</h3><p>Each discrepancy points to the page and the rule it breaks. The officer reviews it and decides.</p></div></li>
+          </ol>
+        </div>
+        <figure class="term" aria-label="Illustrative example of a deed check">
+          <div class="term-bar"><span></span><span></span><span></span><em>registry-server-01 · example</em></div>
+<pre><code><span class="dim">$</span> hiddenerror check sale-deed-04182.pdf
+<span class="dim">reading scanned deed .............</span> 14 pages
+<span class="dim">title chain ......................</span> 6 transfers, unbroken
+<span class="dim">encumbrances .....................</span> 1 open mortgage, disclosed
+<span class="dim">survey no. on deed ...............</span> 142/3
+<span class="dim">survey no. in land record ........</span> 142/3A
+<span class="lit">⚑ flag</span>  survey number does not match the land record
+        <span class="dim">page 3, schedule of property</span>
+        <span class="dim">cite: Registration Act 1908, s. 21 (description of property)</span>
+<span class="dim">status ...........................</span> sent to officer for review
+<span class="dim">data sent outside this server ....</span> <span class="lit">0 bytes</span></code></pre>
+          <figcaption>Illustrative example. Not a real deed.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>What it checks</h2>
+        <div class="panels four">
+          <article class="panel"><h3>Land deed verification</h3><p>Parties, property schedule, stamp duty and signatures, checked against the land record.</p></article>
+          <article class="panel"><h3>Title checks</h3><p>The full chain of ownership, with every gap or break called out.</p></article>
+          <article class="panel"><h3>Encumbrance and mutation</h3><p>Open mortgages, liens and pending mutations, before the file moves on.</p></article>
+          <article class="panel"><h3>Municipal permits</h3><p>Building and trade permit applications checked against local rules and attached documents.</p></article>
+        </div>
+        <p class="buyers"><span class="dim">Built for</span> land registration departments · revenue offices · municipal corporations · permit desks</p>
+      </div>
+    </section>
+
+    <section id="trust" class="section">
+      <div class="wrap split">
+        <div>
+          <h2>Your data. Your servers. Your model.</h2>
+          <p class="lead">Government AI fails when it asks agencies to trust someone else's cloud. We don't ask.</p>
+        </div>
+        <ul class="ticks">
+          <li><strong>On-premise by design.</strong> Runs inside the agency's network and needs no outside connection to work.</li>
+          <li><strong>The agency owns the model.</strong> Open weights, fine-tuned for you and kept on your hardware. No lock-in.</li>
+          <li><strong>Every flag is cited.</strong> No answer without a source: the page, the field and the rule.</li>
+          <li><strong>Officers stay in charge.</strong> The model checks and explains. A person approves.</li>
+          <li><strong>Full audit trail.</strong> Every check is logged on your servers for review and appeal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="why-now" class="section">
+      <div class="wrap split">
+        <h2>Why now</h2>
+        <div class="prose">
+          <p>Open-weight models are now accurate enough to fine-tune on local law and small enough to run on a single government server. For the first time, an agency can get modern AI without sending a single record outside.</p>
+          <p>At the same time, land and permit records are being digitised faster than they can be checked, and the backlog is growing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder" class="section">
+      <div class="wrap split">
+        <div>
+          <h2>I've worked the counter</h2>
+          <p class="lead">"I've watched files stall for weeks over manual checks, survey-number mismatches and missing records. I'm building the tool I wished we had."</p>
+          <p class="sig">Madhu, founder</p>
+        </div>
+        <ul class="facts">
+          <li><span class="big">2 yrs</span><span>Judicial office clerk: evidence standards, citation accuracy, and why audit trails matter more than chat.</span></li>
+          <li><span class="big">2 yrs</span><span>Land registration: title chains, encumbrance checks, mutation workflows and paper-to-digital records.</span></li>
+          <li><span class="big">3 yrs</span><span>Corporate software, after a B.Tech in Computer Science: ships the whole pipeline and speaks enterprise security.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pilot" class="section cta">
+      <div class="wrap">
+        <h2>Start with one office.</h2>
+        <p class="lead">A pilot runs on your servers, on your files, under your rules. Nothing leaves the building.</p>
+        <div class="actions">
+          <a class="btn btn-lit" href="mailto:madhunoffice@gmail.com?subject=Pilot%20with%20hiddenerror">Book a pilot <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="https://x.com/madhucoder3" rel="me noopener">Follow on X</a>
+        </div>
+        <p class="cmd"><span class="prompt">&gt;</span> madhunoffice@gmail.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span>© 2026 hiddenerror</span>
+      <span class="dim">Own your intelligence.</span>
+    </div>
+  </footer>
+</body>
+</html>
