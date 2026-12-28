@@ -36,7 +36,7 @@ p { margin: 0 0 1em; }
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 5; background: rgb(0 0 0 / 0.82); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
 .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
-.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
 nav { display: flex; gap: 1.6rem; font-size: 0.92rem; }
 nav a { color: var(--dim); text-decoration: none; }
 nav a:hover { color: var(--bone); }
@@ -117,3 +117,7 @@ nav a:hover { color: var(--bone); }
 /* 404 */
 .lost { min-height: 80vh; display: grid; place-items: center; text-align: center; }
 .lost .actions { justify-content: center; }
+
+/* Wordmark: "hidden" in bone, "error" in the hiddenerror green */
+.word { font-weight: 700; letter-spacing: -0.04em; font-size: 1.12rem; }
+.word > span { color: #22c55e; }

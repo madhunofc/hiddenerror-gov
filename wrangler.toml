@@ -1,6 +1,7 @@
 # hiddenerror.com: a static site (public/) served as Cloudflare Worker static assets. No server code.
 # Deploy from this folder: npx wrangler deploy
 name = "hiddenerror"
+account_id = "587d05a45e50cec866ef86840b8aca37"
 compatibility_date = "2026-12-01"
 workers_dev = false
 routes = [

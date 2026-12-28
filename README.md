@@ -12,11 +12,12 @@ public/
   404.html            any unknown address
   styles.css          black ground, bone text, one pale-lime light
   pattern.svg         hero tile pattern (made by scripts/pattern.mjs)
-  icon.svg, apple-touch-icon.png, og.png (link preview)
+  logo.svg, favicon.svg (made by scripts/logo.mjs), apple-touch-icon.png, og.png (link preview)
   _headers            security headers, read by Cloudflare
   robots.txt, sitemap.xml
 scripts/
   pattern.mjs         redraws pattern.svg (seeded)
+  logo.mjs            draws the hiddenerror fern: logo.svg and favicon.svg
 wrangler.toml         Cloudflare: serves public/ on hiddenerror.com and www.hiddenerror.com
 ```
 
@@ -30,3 +31,10 @@ wrangler.toml         Cloudflare: serves public/ on hiddenerror.com and www.hidd
 npx wrangler login    # once
 npx wrangler deploy
 ```
+
+## Deploy on every push
+
+`.github/workflows/deploy.yml` checks the pages for broken local links and runs `wrangler deploy` on each
+push to `main` (or by hand: Actions → Deploy hiddenerror.com → Run workflow). It needs one
+**repository secret**, `CLOUDFLARE_API_TOKEN`: a Cloudflare API token made from the
+"Edit Cloudflare Workers" template, with this account and the `hiddenerror.com` zone.
