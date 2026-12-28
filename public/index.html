@@ -50,38 +50,99 @@
     </section>
 
     <section id="checks" class="section checks" aria-labelledby="checks-title">
-      <div class="wrap split">
-        <div>
-          <p class="num">From 10 checks to 2</p>
-          <h2 id="checks-title">The model clears the routine. The officer decides the rest.</h2>
-          <p class="lead">A sale deed needs ten checks before it can be registered. The model runs all ten in seconds, cites what it found, and hands the officer only the ones that need a human decision.</p>
-          <div class="counter" aria-label="Checks left for the officer: 2 of 10">
-            <span class="counter-label">checks left for the officer</span>
-            <span class="counter-num" aria-hidden="true"><span class="n10">10</span><span class="n2">2</span></span>
+      <div class="wrap">
+        <p class="num">From 10 checks to 2</p>
+        <h2 id="checks-title">The model clears the routine. People decide the rest.</h2>
+        <p class="lead">Ten checks on every file, run in seconds inside your own servers. Only the two that need human judgment reach a person, each with its citation.</p>
+        <div class="cases-view">
+          <div class="cases">
+          <article class="case" aria-label="Land deed verification: ten checks, eight cleared and two sent to the officer">
+            <header class="case-head">
+              <p class="num">01 · Land records</p>
+              <h3>Land deed verification</h3>
+              <p>Ten checks before a sale deed can be registered.</p>
+            </header>
+            <div class="doc" aria-hidden="true">
+              <div class="doc-head"><span class="doc-title">SALE DEED</span><span class="doc-no">No. 04182 / 2026</span></div>
+              <span class="line w90"></span><span class="line w70"></span><span class="line w80"></span><span class="line w60"></span>
+              <span class="scan"></span>
+            </div>
+            <ol class="list" aria-hidden="true">
+              <li><span class="box"><i></i></span><span class="what">Parties match identity records</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Stamp duty paid in full</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Registration fee recorded</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Signatures and two witnesses present</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Title chain unbroken</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">No open encumbrance</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Property schedule matches the map</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Survey no. 142/3 vs land record 142/3A</span><b class="tag">officer</b></li>
+              <li><span class="box"><i></i></span><span class="what">Mutation entry up to date</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Seller's power of attorney on file</span><b class="tag">officer</b></li>
+            </ol>
+            <footer class="case-foot">
+              <span class="counter-label">checks left for the officer</span>
+              <span class="counter-num" aria-hidden="true"><span class="n10">10</span><span class="n2">2</span></span>
+            </footer>
+          </article>
+          <article class="case" aria-label="ID checks and ID linkage: ten checks, eight cleared and two sent to the analyst">
+            <header class="case-head">
+              <p class="num">02 · Financial records</p>
+              <h3>ID checks and ID linkage</h3>
+              <p>One person, many records: tax ID, national ID, bank and address, linked and checked.</p>
+            </header>
+            <div class="doc" aria-hidden="true">
+              <div class="doc-head"><span class="doc-title">CUSTOMER FILE</span><span class="doc-no">Ref. KYC-22-7731</span></div>
+              <span class="line w90"></span><span class="line w70"></span><span class="line w80"></span><span class="line w60"></span>
+              <span class="scan"></span>
+            </div>
+            <ol class="list" aria-hidden="true">
+              <li><span class="box"><i></i></span><span class="what">National ID format and checksum valid</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Tax ID linked to national ID</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Name matches across records</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Date of birth consistent</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Address verified against utility record</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Bank account holder matches</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Not on a sanctions list</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">National ID linked to two customer files</span><b class="tag">analyst</b></li>
+              <li><span class="box"><i></i></span><span class="what">Source-of-funds document attached</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Beneficial owner differs from filing</span><b class="tag">analyst</b></li>
+            </ol>
+            <footer class="case-foot">
+              <span class="counter-label">checks left for the analyst</span>
+              <span class="counter-num" aria-hidden="true"><span class="n10">10</span><span class="n2">2</span></span>
+            </footer>
+          </article>
+          <article class="case" aria-label="Case records linkage: ten checks, eight cleared and two sent to the registry">
+            <header class="case-head">
+              <p class="num">03 · Judicial records</p>
+              <h3>Case records linkage</h3>
+              <p>No committee re-verifying every case: filings are linked automatically and only conflicts reach the registry.</p>
+            </header>
+            <div class="doc" aria-hidden="true">
+              <div class="doc-head"><span class="doc-title">CASE FILE</span><span class="doc-no">Civil Suit 118 / 2026</span></div>
+              <span class="line w90"></span><span class="line w70"></span><span class="line w80"></span><span class="line w60"></span>
+              <span class="scan"></span>
+            </div>
+            <ol class="list" aria-hidden="true">
+              <li><span class="box"><i></i></span><span class="what">Case number matches the court register</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Parties linked across all filings</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Advocate enrolment valid</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Court fee paid</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Hearing dates consistent</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Orders signed and attached</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Exhibits numbered and listed</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Property already under decree in O.S. 52/2019</span><b class="tag">registry</b></li>
+              <li><span class="box"><i></i></span><span class="what">Prior cases between the parties linked</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Appeal pending in a higher court</span><b class="tag">registry</b></li>
+            </ol>
+            <footer class="case-foot">
+              <span class="counter-label">checks left for the registry</span>
+              <span class="counter-num" aria-hidden="true"><span class="n10">10</span><span class="n2">2</span></span>
+            </footer>
+          </article>
           </div>
         </div>
-        <figure class="deed" aria-label="Illustration: ten checks on a sale deed, eight cleared and two sent to the officer">
-          <div class="doc" aria-hidden="true">
-            <div class="doc-head"><span class="doc-title">SALE DEED</span><span class="doc-no">No. 04182 / 2026</span></div>
-            <span class="line w90"></span><span class="line w70"></span><span class="line w80"></span>
-            <span class="line w60"></span><span class="line w85"></span><span class="line w40"></span>
-            <div class="doc-foot"><span class="seal"></span><span class="sign"></span><span class="sign"></span></div>
-            <span class="scan"></span>
-          </div>
-          <ol class="list">
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Parties match identity records</span><b class="tag">cleared</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Stamp duty paid in full</span><b class="tag">cleared</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Registration fee recorded</span><b class="tag">cleared</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Signatures and two witnesses present</span><b class="tag">cleared</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Title chain unbroken</span><b class="tag">cleared</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">No open encumbrance</span><b class="tag">cleared</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Property schedule matches the map</span><b class="tag">cleared</b></li>
-            <li class="flagged"><span class="box" aria-hidden="true"><i></i></span><span class="what">Survey no. 142/3 vs land record 142/3A</span><b class="tag">officer</b></li>
-            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Mutation entry up to date</span><b class="tag">cleared</b></li>
-            <li class="flagged"><span class="box" aria-hidden="true"><i></i></span><span class="what">Seller's power of attorney on file</span><b class="tag">officer</b></li>
-          </ol>
-          <figcaption>Illustration. Not a real deed.</figcaption>
-        </figure>
+        <p class="cases-note">Illustrations. Not real records.</p>
       </div>
     </section>
 

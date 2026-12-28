@@ -119,44 +119,66 @@ nav a:hover { color: var(--bone); }
 .lost .actions { justify-content: center; }
 
 /* Wordmark: one colour */
-.word { font-weight: 700; letter-spacing: -0.04em; font-size: 1.12rem; }
+.word { font-weight: 500; letter-spacing: -0.02em; font-size: 1.12rem; }
 
 
-/* ---------- From 10 checks to 2 (CSS-only animation) ----------
-   One 14 s cycle per row, started 0.55 s apart, so the rows tick in order, hold, then reset in order.
-   With reduced motion, the finished state is shown and nothing moves. */
+/* ---------- From 10 checks to 2: three cards (CSS-only animation) ----------
+   Each check row runs one 14 s cycle, started 0.55 s after the row above it, so rows tick in order,
+   hold, then reset in order. All three cards run in step. On wide screens the cards sit side by side;
+   below 1100px they roll from one to the next (paused on hover or focus). With reduced motion nothing
+   moves: the finished state is shown and the cards scroll sideways by hand. */
 .checks .num { margin-bottom: 1rem !important; color: var(--lit); }
-.counter { display: inline-flex; align-items: baseline; gap: 1rem; margin-top: 1.4rem; padding: 1rem 1.3rem; border: 1px solid var(--rule-strong); background: var(--well); }
-.counter-label { font: 0.78rem var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
-.counter-num { position: relative; display: inline-block; width: 3.2ch; height: 1em; font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; color: var(--lit); }
-.counter-num span { position: absolute; left: 0; top: 0; }
-.n2 { opacity: 0; }
+.checks .lead { margin-bottom: 2.4rem; }
 
-.deed { margin: 0; display: grid; grid-template-columns: minmax(130px, 0.7fr) 1.6fr; border: 1px solid var(--rule-strong); background: var(--well); }
-.deed figcaption { grid-column: 1 / -1; padding: 0.6rem 1rem; border-top: 1px solid var(--rule); font: 0.72rem var(--mono); color: var(--faint); }
-@media (max-width: 560px) { .deed { grid-template-columns: 1fr; } .doc { min-height: 150px; } }
+.cases-view { overflow: hidden; border: 1px solid var(--rule-strong); }
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); }
+.case { display: flex; flex-direction: column; min-width: 0; background: var(--well); border-right: 1px solid var(--rule); }
+.case:last-child { border-right: 0; }
+.cases-note { margin: 0.8rem 0 0; font: 0.72rem var(--mono); color: var(--faint); }
 
-.doc { position: relative; overflow: hidden; padding: 1.1rem 1rem; border-right: 1px solid var(--rule); background: var(--panel); display: flex; flex-direction: column; gap: 0.55rem; }
-.doc-head { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.4rem; }
-.doc-title { font: 600 0.72rem var(--mono); letter-spacing: 0.18em; color: var(--bone); }
+@media (max-width: 1100px) {
+  .cases { display: flex; width: 300%; animation: roll 27s infinite; }
+  .case { width: calc(100% / 3); border-right: 0; }
+  .cases-view:hover .cases, .cases-view:focus-within .cases { animation-play-state: paused; }
+}
+@keyframes roll {
+  0%, 30% { transform: translateX(0); }
+  33.33%, 63.33% { transform: translateX(-33.333%); }
+  66.66%, 96.66% { transform: translateX(-66.666%); }
+  100% { transform: translateX(0); }
+}
+
+.case-head { padding: 1.4rem 1.3rem 1rem; }
+.case-head .num { margin-bottom: 0.8rem !important; color: var(--faint); }
+.case-head h3 { font-size: 1.12rem; margin-bottom: 0.4rem; }
+.case-head p:last-child { margin: 0; color: var(--dim); font-size: 0.86rem; line-height: 1.5; min-height: 3em; }
+
+/* the document strip, with a scanning line */
+.doc { position: relative; overflow: hidden; margin: 0 1.3rem; padding: 0.8rem 0.9rem; border: 1px solid var(--rule); background: var(--panel); display: flex; flex-direction: column; gap: 0.45rem; }
+.doc-head { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem; }
+.doc-title { font: 600 0.66rem var(--mono); letter-spacing: 0.16em; color: var(--bone); }
 .doc-no { font: 0.62rem var(--mono); color: var(--faint); }
-.line { display: block; height: 5px; background: var(--rule-strong); }
-.w90 { width: 90%; } .w85 { width: 85%; } .w80 { width: 80%; } .w70 { width: 70%; } .w60 { width: 60%; } .w40 { width: 40%; }
-.doc-foot { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 0.8rem; }
-.seal { width: 22px; height: 22px; border: 1px solid var(--dim); border-radius: 50%; }
-.sign { width: 34px; height: 1px; background: var(--dim); }
-.scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--lit); box-shadow: 0 0 14px 3px rgb(238 243 196 / 0.35); animation: scan 3.2s ease-in-out infinite alternate; }
+.line { display: block; height: 4px; background: var(--rule-strong); }
+.w90 { width: 90%; } .w80 { width: 80%; } .w70 { width: 70%; } .w60 { width: 60%; }
+.scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--lit); box-shadow: 0 0 12px 3px rgb(238 243 196 / 0.32); animation: scan 2.6s ease-in-out infinite alternate; }
 @keyframes scan { from { top: 0; } to { top: calc(100% - 2px); } }
 
-.list { list-style: none; margin: 0; padding: 0.4rem 0; counter-reset: ck; }
-.list li { counter-increment: ck; display: grid; grid-template-columns: 1.8rem 16px 1fr auto; align-items: center; gap: 0.6rem; padding: 0.42rem 1rem; font-size: 0.88rem; color: var(--dim); animation: row 14s infinite; }
-.list li::before { content: counter(ck, decimal-leading-zero); font: 0.7rem var(--mono); color: var(--faint); }
-.box { width: 14px; height: 14px; border: 1px solid var(--rule-strong); display: grid; place-items: center; }
-.box i { width: 8px; height: 8px; background: var(--bone); opacity: 0; animation: tick 14s infinite; }
-.tag { font: 500 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); opacity: 0; animation: tick 14s infinite; }
+/* the ten checks */
+.list { list-style: none; margin: 0.6rem 0 0; padding: 0.3rem 0; counter-reset: ck; flex: 1; }
+.list li { counter-increment: ck; display: grid; grid-template-columns: 1.4rem 14px 1fr auto; align-items: center; gap: 0.55rem; padding: 0.34rem 1.3rem; font-size: 0.8rem; line-height: 1.35; color: var(--dim); animation: row 14s infinite; }
+.list li::before { content: counter(ck, decimal-leading-zero); font: 0.64rem var(--mono); color: var(--faint); }
+.box { width: 12px; height: 12px; border: 1px solid var(--rule-strong); display: grid; place-items: center; }
+.box i { width: 6px; height: 6px; background: var(--bone); opacity: 0; animation: tick 14s infinite; }
+.tag { font: 500 0.6rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); opacity: 0; animation: tick 14s infinite; }
 .list li.flagged { animation-name: flag; }
 .list li.flagged .box i { background: var(--lit); }
-.list li.flagged .tag { color: var(--lit-ink); background: var(--lit); padding: 0.15rem 0.4rem; }
+.list li.flagged .tag { color: var(--lit-ink); background: var(--lit); padding: 0.12rem 0.35rem; }
+
+.case-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.3rem 1.1rem; border-top: 1px solid var(--rule); }
+.counter-label { font: 0.68rem var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+.counter-num { position: relative; display: inline-block; width: 2.4ch; height: 1em; font-size: 2rem; line-height: 1; letter-spacing: -0.04em; color: var(--lit); text-align: right; }
+.counter-num span { position: absolute; right: 0; top: 0; }
+.n2 { opacity: 0; }
 
 @keyframes tick { 0%, 4% { opacity: 0; transform: scale(0.3); } 7%, 78% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; } }
 @keyframes row  { 0%, 4% { color: var(--dim); } 7%, 78% { color: var(--faint); } 84%, 100% { color: var(--dim); } }
@@ -174,7 +196,7 @@ nav a:hover { color: var(--bone); }
 .list li:nth-child(8), .list li:nth-child(8) * { animation-delay: 4.65s; }
 .list li:nth-child(9), .list li:nth-child(9) * { animation-delay: 5.2s; }
 .list li:nth-child(10), .list li:nth-child(10) * { animation-delay: 5.75s; }
-/* the counter flips when the last row is done */
+/* each counter flips when its last row is done */
 .n10 { animation: ten 14s 5.75s infinite; }
 .n2 { animation: two 14s 5.75s infinite; }
 
@@ -183,11 +205,14 @@ nav a:hover { color: var(--bone); }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .scan, .hero .cmd { animation: none; }
   .scan { display: none; }
-  .list li, .box i, .tag, .n10, .n2 { animation: none; }
+  .hero .cmd, .list li, .box i, .tag, .n10, .n2, .cases { animation: none; }
   .box i, .tag, .n2 { opacity: 1; }
   .n10 { opacity: 0; }
   .list li { color: var(--faint); }
   .list li.flagged { color: var(--bone); background: rgb(238 243 196 / 0.07); box-shadow: inset 2px 0 0 var(--lit); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1100px) {
+  .cases-view { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .case { scroll-snap-align: start; }
 }

@@ -23,16 +23,18 @@ const leaves = [];
 const pairs = 9;
 for (let i = 0; i < pairs; i++) {
   const t = 0.1 + (i * 0.86) / (pairs - 1);
-  const [x, y] = point(t), along = tangentDeg(t), length = 19 * (1 - 0.76 * t);
-  for (const side of [-1, 1]) leaves.push({ d: leafPath(length, length * 0.3), tf: `translate(${r(x)} ${r(y)}) rotate(${r(along + side * 62)})` });
+  const [x, y] = point(t), along = tangentDeg(t), length = 16.5 * (1 - 0.7 * t);
+  for (const side of [-1, 1]) leaves.push({ d: leafPath(length, length * 0.27), tf: `translate(${r(x)} ${r(y)}) rotate(${r(along + side * 62)})` });
 }
 const [tx, ty] = point(1);
 leaves.push({ d: leafPath(6.5, 2.2), tf: `translate(${r(tx)} ${r(ty)}) rotate(${r(tangentDeg(1))})` });
 
-const svg = (ink, ground = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${ground ? `<rect width="64" height="64" rx="12" fill="${ground}"/>` : ""}<path d="${STEM}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>${leaves
-    .map((l) => `<path d="${l.d}" transform="${l.tf}" fill="${ink}"/>`)
-    .join("")}</svg>\n`;
+// Each leaf gets a thin outline in the background colour, so overlapping leaves stay separate in one
+// colour; the stem is drawn last, on top.
+const svg = (ink, ground = "#000", square = false) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${square ? `<rect width="64" height="64" rx="12" fill="${ground}"/>` : ""}${leaves
+    .map((l) => `<path d="${l.d}" transform="${l.tf}" fill="${ink}" stroke="${ground}" stroke-width="1.3" paint-order="stroke"/>`)
+    .join("")}<path d="${STEM}" fill="none" stroke="${ground}" stroke-width="4.2" stroke-linecap="round"/><path d="${STEM}" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/></svg>\n`;
 fs.writeFileSync(new URL("../public/logo.svg", import.meta.url), svg("#f0f1e9"));
-fs.writeFileSync(new URL("../public/favicon.svg", import.meta.url), svg("#f0f1e9", "#000"));
+fs.writeFileSync(new URL("../public/favicon.svg", import.meta.url), svg("#f0f1e9", "#000", true));
 console.log("logo.svg, favicon.svg");
