@@ -118,6 +118,76 @@ nav a:hover { color: var(--bone); }
 .lost { min-height: 80vh; display: grid; place-items: center; text-align: center; }
 .lost .actions { justify-content: center; }
 
-/* Wordmark: "hidden" in bone, "error" in the hiddenerror green */
+/* Wordmark: one colour */
 .word { font-weight: 700; letter-spacing: -0.04em; font-size: 1.12rem; }
-.word > span { color: #22c55e; }
+
+
+/* ---------- From 10 checks to 2 (CSS-only animation) ----------
+   One 14 s cycle per row, started 0.55 s apart, so the rows tick in order, hold, then reset in order.
+   With reduced motion, the finished state is shown and nothing moves. */
+.checks .num { margin-bottom: 1rem !important; color: var(--lit); }
+.counter { display: inline-flex; align-items: baseline; gap: 1rem; margin-top: 1.4rem; padding: 1rem 1.3rem; border: 1px solid var(--rule-strong); background: var(--well); }
+.counter-label { font: 0.78rem var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+.counter-num { position: relative; display: inline-block; width: 3.2ch; height: 1em; font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; color: var(--lit); }
+.counter-num span { position: absolute; left: 0; top: 0; }
+.n2 { opacity: 0; }
+
+.deed { margin: 0; display: grid; grid-template-columns: minmax(130px, 0.7fr) 1.6fr; border: 1px solid var(--rule-strong); background: var(--well); }
+.deed figcaption { grid-column: 1 / -1; padding: 0.6rem 1rem; border-top: 1px solid var(--rule); font: 0.72rem var(--mono); color: var(--faint); }
+@media (max-width: 560px) { .deed { grid-template-columns: 1fr; } .doc { min-height: 150px; } }
+
+.doc { position: relative; overflow: hidden; padding: 1.1rem 1rem; border-right: 1px solid var(--rule); background: var(--panel); display: flex; flex-direction: column; gap: 0.55rem; }
+.doc-head { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.4rem; }
+.doc-title { font: 600 0.72rem var(--mono); letter-spacing: 0.18em; color: var(--bone); }
+.doc-no { font: 0.62rem var(--mono); color: var(--faint); }
+.line { display: block; height: 5px; background: var(--rule-strong); }
+.w90 { width: 90%; } .w85 { width: 85%; } .w80 { width: 80%; } .w70 { width: 70%; } .w60 { width: 60%; } .w40 { width: 40%; }
+.doc-foot { display: flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 0.8rem; }
+.seal { width: 22px; height: 22px; border: 1px solid var(--dim); border-radius: 50%; }
+.sign { width: 34px; height: 1px; background: var(--dim); }
+.scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--lit); box-shadow: 0 0 14px 3px rgb(238 243 196 / 0.35); animation: scan 3.2s ease-in-out infinite alternate; }
+@keyframes scan { from { top: 0; } to { top: calc(100% - 2px); } }
+
+.list { list-style: none; margin: 0; padding: 0.4rem 0; counter-reset: ck; }
+.list li { counter-increment: ck; display: grid; grid-template-columns: 1.8rem 16px 1fr auto; align-items: center; gap: 0.6rem; padding: 0.42rem 1rem; font-size: 0.88rem; color: var(--dim); animation: row 14s infinite; }
+.list li::before { content: counter(ck, decimal-leading-zero); font: 0.7rem var(--mono); color: var(--faint); }
+.box { width: 14px; height: 14px; border: 1px solid var(--rule-strong); display: grid; place-items: center; }
+.box i { width: 8px; height: 8px; background: var(--bone); opacity: 0; animation: tick 14s infinite; }
+.tag { font: 500 0.68rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); opacity: 0; animation: tick 14s infinite; }
+.list li.flagged { animation-name: flag; }
+.list li.flagged .box i { background: var(--lit); }
+.list li.flagged .tag { color: var(--lit-ink); background: var(--lit); padding: 0.15rem 0.4rem; }
+
+@keyframes tick { 0%, 4% { opacity: 0; transform: scale(0.3); } 7%, 78% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; } }
+@keyframes row  { 0%, 4% { color: var(--dim); } 7%, 78% { color: var(--faint); } 84%, 100% { color: var(--dim); } }
+@keyframes flag { 0%, 4% { color: var(--dim); background: transparent; box-shadow: none; } 7%, 78% { color: var(--bone); background: rgb(238 243 196 / 0.07); box-shadow: inset 2px 0 0 var(--lit); } 84%, 100% { color: var(--dim); background: transparent; box-shadow: none; } }
+@keyframes ten  { 0%, 4% { opacity: 1; } 7%, 78% { opacity: 0; } 84%, 100% { opacity: 1; } }
+@keyframes two  { 0%, 4% { opacity: 0; } 7%, 78% { opacity: 1; } 84%, 100% { opacity: 0; } }
+
+.list li:nth-child(1), .list li:nth-child(1) * { animation-delay: 0.8s; }
+.list li:nth-child(2), .list li:nth-child(2) * { animation-delay: 1.35s; }
+.list li:nth-child(3), .list li:nth-child(3) * { animation-delay: 1.9s; }
+.list li:nth-child(4), .list li:nth-child(4) * { animation-delay: 2.45s; }
+.list li:nth-child(5), .list li:nth-child(5) * { animation-delay: 3s; }
+.list li:nth-child(6), .list li:nth-child(6) * { animation-delay: 3.55s; }
+.list li:nth-child(7), .list li:nth-child(7) * { animation-delay: 4.1s; }
+.list li:nth-child(8), .list li:nth-child(8) * { animation-delay: 4.65s; }
+.list li:nth-child(9), .list li:nth-child(9) * { animation-delay: 5.2s; }
+.list li:nth-child(10), .list li:nth-child(10) * { animation-delay: 5.75s; }
+/* the counter flips when the last row is done */
+.n10 { animation: ten 14s 5.75s infinite; }
+.n2 { animation: two 14s 5.75s infinite; }
+
+/* the hero command line fades in */
+.hero .cmd { animation: rise 0.8s ease-out both 0.2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan, .hero .cmd { animation: none; }
+  .scan { display: none; }
+  .list li, .box i, .tag, .n10, .n2 { animation: none; }
+  .box i, .tag, .n2 { opacity: 1; }
+  .n10 { opacity: 0; }
+  .list li { color: var(--faint); }
+  .list li.flagged { color: var(--bone); background: rgb(238 243 196 / 0.07); box-shadow: inset 2px 0 0 var(--lit); }
+}

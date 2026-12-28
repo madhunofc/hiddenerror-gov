@@ -23,7 +23,7 @@
 
   <header class="nav">
     <div class="wrap nav-row">
-      <a class="brand" href="/" aria-label="hiddenerror home"><img src="/logo.svg" alt="" width="36" height="36"><span class="word">hidden<span>error</span></span></a>
+      <a class="brand" href="/" aria-label="hiddenerror home"><img src="/logo.svg" alt="" width="36" height="36"><span class="word">hiddenerror</span></a>
       <nav aria-label="Sections">
         <a href="#problem">Problem</a>
         <a href="#how">How it works</a>
@@ -38,7 +38,7 @@
     <section class="hero">
       <div class="wrap hero-copy">
         <p class="eyebrow">Own your intelligence</p>
-        <h1>AI for City Hall.<br>Owned by City Hall.</h1>
+        <h1>Sovereign AI for civic records and permits</h1>
         <p class="sub">We deploy private, fine-tuned AI models inside government servers to automate land deed verification, title checks and permit approvals, without citizen records ever leaving the agency.</p>
         <div class="actions">
           <a class="btn btn-lit" href="#pilot">Book a pilot <span aria-hidden="true">→</span></a>
@@ -47,6 +47,42 @@
         <p class="cmd"><span class="prompt">&gt;</span> data sent outside the agency: <span class="lit">0 bytes</span></p>
       </div>
       <div class="pattern" aria-hidden="true"></div>
+    </section>
+
+    <section id="checks" class="section checks" aria-labelledby="checks-title">
+      <div class="wrap split">
+        <div>
+          <p class="num">From 10 checks to 2</p>
+          <h2 id="checks-title">The model clears the routine. The officer decides the rest.</h2>
+          <p class="lead">A sale deed needs ten checks before it can be registered. The model runs all ten in seconds, cites what it found, and hands the officer only the ones that need a human decision.</p>
+          <div class="counter" aria-label="Checks left for the officer: 2 of 10">
+            <span class="counter-label">checks left for the officer</span>
+            <span class="counter-num" aria-hidden="true"><span class="n10">10</span><span class="n2">2</span></span>
+          </div>
+        </div>
+        <figure class="deed" aria-label="Illustration: ten checks on a sale deed, eight cleared and two sent to the officer">
+          <div class="doc" aria-hidden="true">
+            <div class="doc-head"><span class="doc-title">SALE DEED</span><span class="doc-no">No. 04182 / 2026</span></div>
+            <span class="line w90"></span><span class="line w70"></span><span class="line w80"></span>
+            <span class="line w60"></span><span class="line w85"></span><span class="line w40"></span>
+            <div class="doc-foot"><span class="seal"></span><span class="sign"></span><span class="sign"></span></div>
+            <span class="scan"></span>
+          </div>
+          <ol class="list">
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Parties match identity records</span><b class="tag">cleared</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Stamp duty paid in full</span><b class="tag">cleared</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Registration fee recorded</span><b class="tag">cleared</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Signatures and two witnesses present</span><b class="tag">cleared</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Title chain unbroken</span><b class="tag">cleared</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">No open encumbrance</span><b class="tag">cleared</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Property schedule matches the map</span><b class="tag">cleared</b></li>
+            <li class="flagged"><span class="box" aria-hidden="true"><i></i></span><span class="what">Survey no. 142/3 vs land record 142/3A</span><b class="tag">officer</b></li>
+            <li><span class="box" aria-hidden="true"><i></i></span><span class="what">Mutation entry up to date</span><b class="tag">cleared</b></li>
+            <li class="flagged"><span class="box" aria-hidden="true"><i></i></span><span class="what">Seller's power of attorney on file</span><b class="tag">officer</b></li>
+          </ol>
+          <figcaption>Illustration. Not a real deed.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="problem" class="section">

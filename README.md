@@ -1,6 +1,6 @@
 # hiddenerror-gov · hiddenerror.com
 
-**AI for City Hall. Owned by City Hall.** We deploy private, fine-tuned AI models inside government
+**Sovereign AI for civic records and permits.** We deploy private, fine-tuned AI models inside government
 servers to automate land deed verification, title checks and permit approvals, without citizen
 records ever leaving the agency.
 
@@ -17,7 +17,7 @@ public/
   robots.txt, sitemap.xml
 scripts/
   pattern.mjs         redraws pattern.svg (seeded)
-  logo.mjs            draws the hiddenerror fern: logo.svg and favicon.svg
+  logo.mjs            draws the hiddenerror fern in black and white: logo.svg and favicon.svg
 wrangler.toml         Cloudflare: serves public/ on hiddenerror.com and www.hiddenerror.com
 ```
 

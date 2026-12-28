@@ -1,10 +1,9 @@
-// Draws the hiddenerror fern (same geometry as the tools site's src/components/brand/fern.ts):
-//   public/logo.svg     fern with a light stem, for the black page
-//   public/favicon.svg  fern with a mid-grey stem, readable on light and dark browser tabs
+// Draws the hiddenerror fern in black and white (same geometry as the tools site's src/components/brand/fern.ts):
+//   public/logo.svg     white fern, for the black page
+//   public/favicon.svg  white fern on a black square, readable on light and dark browser tabs
 // Run: node scripts/logo.mjs
 import fs from "node:fs";
 
-const COLORS = ["#0b7a5c", "#2f9e44", "#74b816", "#f59f00", "#e8590c", "#d6336c", "#9c36b5", "#0c8599"];
 const P = [[14, 60], [14, 38], [28, 16], [54, 6]];
 const r = (n) => Math.round(n * 100) / 100;
 function point(t) {
@@ -25,15 +24,15 @@ const pairs = 9;
 for (let i = 0; i < pairs; i++) {
   const t = 0.1 + (i * 0.86) / (pairs - 1);
   const [x, y] = point(t), along = tangentDeg(t), length = 19 * (1 - 0.76 * t);
-  for (const side of [-1, 1]) leaves.push({ d: leafPath(length, length * 0.3), tf: `translate(${r(x)} ${r(y)}) rotate(${r(along + side * 62)})`, c: COLORS[i % 8] });
+  for (const side of [-1, 1]) leaves.push({ d: leafPath(length, length * 0.3), tf: `translate(${r(x)} ${r(y)}) rotate(${r(along + side * 62)})` });
 }
 const [tx, ty] = point(1);
-leaves.push({ d: leafPath(6.5, 2.2), tf: `translate(${r(tx)} ${r(ty)}) rotate(${r(tangentDeg(1))})`, c: COLORS[0] });
+leaves.push({ d: leafPath(6.5, 2.2), tf: `translate(${r(tx)} ${r(ty)}) rotate(${r(tangentDeg(1))})` });
 
-const svg = (stem) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="${STEM}" fill="none" stroke="${stem}" stroke-width="2.4" stroke-linecap="round"/>${leaves
-    .map((l) => `<path d="${l.d}" transform="${l.tf}" fill="${l.c}"/>`)
+const svg = (ink, ground = "") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${ground ? `<rect width="64" height="64" rx="12" fill="${ground}"/>` : ""}<path d="${STEM}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>${leaves
+    .map((l) => `<path d="${l.d}" transform="${l.tf}" fill="${ink}"/>`)
     .join("")}</svg>\n`;
 fs.writeFileSync(new URL("../public/logo.svg", import.meta.url), svg("#f0f1e9"));
-fs.writeFileSync(new URL("../public/favicon.svg", import.meta.url), svg("#7d7d74"));
+fs.writeFileSync(new URL("../public/favicon.svg", import.meta.url), svg("#f0f1e9", "#000"));
 console.log("logo.svg, favicon.svg");
