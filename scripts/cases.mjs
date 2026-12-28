@@ -11,6 +11,10 @@ const cases = [
     doc: ["CASE FILE", "Civil Suit 118 / 2026"], who: "registry",
     checks: [["Case number matches the court register"], ["Parties linked across all filings"], ["Advocate enrolment valid"], ["Court fee paid"], ["Hearing dates consistent"], ["Orders signed and attached"], ["Exhibits numbered and listed"],
       ["Same dispute already decided in O.S. 52/2019", 1], ["Prior cases between the parties linked"], ["Appeal pending in a higher court", 1]] },
+  { n: "03", area: "Permits, registration and licences", h: "Approved without the wait", sub: "Permits, registrations and licences checked on arrival. Only exceptions wait for an officer.",
+    doc: ["PERMIT APPLICATION", "BP 2291 / 2026"], who: "permit desk",
+    checks: [["Applicant ID and address verified"], ["Ownership matches the land record"], ["Zoning allows the proposed use"], ["Plan signed by a licensed architect"], ["Floor area within the permitted limit"], ["Fire safety NOC attached"], ["Shop and establishment registration valid"],
+      ["Setback 2.1 m, rule needs 3 m", 1], ["Scrutiny fee paid online"], ["Trade licence for this address lapsed in 2025", 1]] },
 ];
 
 const card = (c) => `          <article class="case" aria-label="${c.h}: ten checks, eight cleared and two sent to the ${c.who}">

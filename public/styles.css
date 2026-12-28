@@ -64,14 +64,14 @@ nav a:hover { color: var(--bone); }
 /* Hero diagram: documents -> private LLM -> cleared / to a person. */
 .llm { display: flex; align-items: center; margin: 3.2rem auto 0; padding: 0 0 clamp(3.5rem, 7vw, 5.5rem); max-width: 60rem; font: 0.75rem/1.3 var(--mono); }
 .docs { display: grid; gap: 0.6rem; flex: none; width: 14.5rem; }
-.doc { position: relative; padding: 0.7rem 0.8rem 0.75rem; border: 1px solid var(--rule-strong); background: var(--well); text-align: left; animation: docin 6s ease-in-out infinite; }
-.doc:nth-child(2) { animation-delay: 2s; }
-.doc:nth-child(3) { animation-delay: 4s; }
-.doc b { display: block; font-weight: 500; color: var(--bone); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.68rem; }
-.doc em { position: absolute; top: 0.72rem; right: 0.8rem; font-style: normal; font-size: 0.62rem; color: var(--faint); }
-.doc span { display: block; height: 2px; margin-top: 0.45rem; background: var(--rule-strong); }
-.doc span:nth-of-type(2) { width: 82%; }
-.doc span:nth-of-type(3) { width: 55%; }
+.hdoc { position: relative; padding: 0.7rem 0.8rem 0.75rem; border: 1px solid var(--rule-strong); background: var(--well); text-align: left; animation: docin 6s ease-in-out infinite; }
+.hdoc:nth-child(2) { animation-delay: 2s; }
+.hdoc:nth-child(3) { animation-delay: 4s; }
+.hdoc b { display: block; font-weight: 500; color: var(--bone); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.68rem; }
+.hdoc em { position: absolute; top: 0.72rem; right: 0.8rem; font-style: normal; font-size: 0.62rem; color: var(--faint); }
+.hdoc span { display: block; height: 2px; margin-top: 0.45rem; background: var(--rule-strong); }
+.hdoc span:nth-of-type(2) { width: 82%; }
+.hdoc span:nth-of-type(3) { width: 55%; }
 .pipe { position: relative; flex: 1; min-width: 2rem; height: 1px; margin: 0 0.6rem; background: repeating-linear-gradient(90deg, var(--rule-strong) 0 3px, transparent 3px 7px); }
 .pipe i { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; background: var(--bone); opacity: 0; animation: hop 2s linear infinite; }
 .pipe i:nth-child(2) { animation-delay: 1s; }
@@ -97,7 +97,7 @@ nav a:hover { color: var(--bone); }
 }
 @keyframes drop { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: calc(100% - 5px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .doc, .core, .core-scan, .out-lit, .pipe i { animation: none; }
+  .hdoc, .core, .core-scan, .out-lit, .pipe i { animation: none; }
   .pipe i:first-child { opacity: 1; left: 50%; }
 }
 
@@ -176,29 +176,30 @@ nav a:hover { color: var(--bone); }
 .word { font-weight: 500; letter-spacing: -0.02em; font-size: 1.12rem; }
 
 
-/* ---------- From 10 checks to 2: two cards (CSS-only animation) ----------
+/* ---------- From 10 checks to 2: three cards (CSS-only animation) ----------
    Each check row runs one 14 s cycle, started 0.55 s after the row above it, so rows tick in order,
-   hold, then reset in order. Both cards run in step. On wide screens they sit side by side;
+   hold, then reset in order. All three cards run in step. On wide screens they sit side by side;
    below 1100px they roll from one to the next (paused on hover or focus). With reduced motion nothing
    moves: the finished state is shown and the cards scroll sideways by hand. */
 .checks .num { margin-bottom: 1rem !important; color: var(--lit); }
 .checks .lead { margin-bottom: 2.4rem; }
 
 .cases-view { overflow: hidden; border: 1px solid var(--rule-strong); }
-.cases { display: grid; grid-template-columns: repeat(2, 1fr); }
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); }
 .case { display: flex; flex-direction: column; min-width: 0; background: var(--well); }
 .case { border-right: 1px solid var(--rule); }
 .case:last-child { border-right: 0; }
 .cases-note { margin: 0.8rem 0 0; font: 0.72rem var(--mono); color: var(--faint); }
 
 @media (max-width: 1100px) {
-  .cases { display: flex; width: 200%; animation: roll 18s infinite; }
-  .case { width: 50%; border: 0 !important; }
+  .cases { display: flex; width: 300%; animation: roll 27s infinite; }
+  .case { width: calc(100% / 3); border: 0 !important; }
   .cases-view:hover .cases, .cases-view:focus-within .cases { animation-play-state: paused; }
 }
 @keyframes roll {
-  0%, 45% { transform: translateX(0); }
-  50%, 95% { transform: translateX(-50%); }
+  0%, 30% { transform: translateX(0); }
+  33.33%, 63.33% { transform: translateX(-33.333%); }
+  66.66%, 96.66% { transform: translateX(-66.666%); }
   100% { transform: translateX(0); }
 }
 
