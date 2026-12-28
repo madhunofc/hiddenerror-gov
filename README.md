@@ -11,7 +11,7 @@ public/
   index.html          the page
   404.html            any unknown address
   styles.css          black ground, bone text, one pale-lime light
-  pattern.svg         hero tile pattern (made by scripts/pattern.mjs)
+  pattern.svg         tile pattern for og.png (made by scripts/pattern.mjs)
   logo.svg, favicon.svg (made by scripts/logo.mjs), apple-touch-icon.png, og.png (link preview)
   _headers            security headers, read by Cloudflare
   robots.txt, sitemap.xml
