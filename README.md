@@ -17,6 +17,7 @@ public/
   robots.txt, sitemap.xml
 scripts/
   pattern.mjs         redraws pattern.svg (seeded)
+  cases.mjs           writes the three "10 checks to 2" cards into index.html (refuses duplicate checks)
   logo.mjs            draws the hiddenerror fern in black and white: logo.svg and favicon.svg
 wrangler.toml         Cloudflare: serves public/ on hiddenerror.com and www.hiddenerror.com
 ```

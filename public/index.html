@@ -45,6 +45,23 @@
           <a class="btn btn-line" href="#how">See how it works</a>
         </div>
         <p class="cmd"><span class="prompt">&gt;</span> data sent outside the agency: <span class="lit">0 bytes</span></p>
+        <div class="flow" aria-hidden="true">
+          <div class="flow-in">
+            <span class="flow-tag">agency server</span>
+            <span class="node">records</span>
+            <span class="lane"><i></i><i></i><i></i></span>
+            <span class="node node-lit">model</span>
+            <span class="lane"><i></i><i></i><i></i></span>
+            <span class="node">officer</span>
+            <span class="lane lane-out"><i></i></span>
+          </div>
+          <span class="wall"></span>
+          <div class="flow-out">
+            <span class="flow-tag">outside</span>
+            <span class="node node-off">cloud</span>
+            <span class="flow-zero">0 bytes</span>
+          </div>
+        </div>
       </div>
       <div class="pattern" aria-hidden="true"></div>
     </section>
@@ -56,11 +73,11 @@
         <p class="lead">Ten checks on every file, run in seconds inside your own servers. Only the two that need human judgment reach a person, each with its citation.</p>
         <div class="cases-view">
           <div class="cases">
-          <article class="case" aria-label="Land deed verification: ten checks, eight cleared and two sent to the officer">
+          <article class="case" aria-label="Deed registration: ten checks, eight cleared and two sent to the officer">
             <header class="case-head">
-              <p class="num">01 · Land records</p>
-              <h3>Land deed verification</h3>
-              <p>Ten checks before a sale deed can be registered.</p>
+              <p class="num">01 · Land registration</p>
+              <h3>Deed registration</h3>
+              <p>Ten checks at the sub-registrar's desk before a deed is registered.</p>
             </header>
             <div class="doc" aria-hidden="true">
               <div class="doc-head"><span class="doc-title">SALE DEED</span><span class="doc-no">No. 04182 / 2026</span></div>
@@ -68,44 +85,44 @@
               <span class="scan"></span>
             </div>
             <ol class="list" aria-hidden="true">
-              <li><span class="box"><i></i></span><span class="what">Parties match identity records</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Stamp duty paid in full</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Registration fee recorded</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Signatures and two witnesses present</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Title chain unbroken</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">No open encumbrance</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Property schedule matches the map</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Parties' photos and IDs verified</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Stamp duty matches the market value</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Registration fee paid by e-challan</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Two witnesses identified</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Executants signed every page</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Guideline value of the right village applied</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Schedule lists all four boundaries</span><b class="tag">cleared</b></li>
               <li class="flagged"><span class="box"><i></i></span><span class="what">Survey no. 142/3 vs land record 142/3A</span><b class="tag">officer</b></li>
-              <li><span class="box"><i></i></span><span class="what">Mutation entry up to date</span><b class="tag">cleared</b></li>
-              <li class="flagged"><span class="box"><i></i></span><span class="what">Seller's power of attorney on file</span><b class="tag">officer</b></li>
+              <li><span class="box"><i></i></span><span class="what">Market value certificate attached</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Property on the prohibited-registration list</span><b class="tag">officer</b></li>
             </ol>
             <footer class="case-foot">
               <span class="counter-label">checks left for the officer</span>
               <span class="counter-num" aria-hidden="true"><span class="n10">10</span><span class="n2">2</span></span>
             </footer>
           </article>
-          <article class="case" aria-label="ID checks and ID linkage: ten checks, eight cleared and two sent to the analyst">
+          <article class="case" aria-label="Anomaly detection, in-house: ten checks, eight cleared and two sent to the analyst">
             <header class="case-head">
-              <p class="num">02 · Financial records</p>
-              <h3>ID checks and ID linkage</h3>
-              <p>One person, many records: tax ID, national ID, bank and address, linked and checked.</p>
+              <p class="num">02 · Corporate banking</p>
+              <h3>Anomaly detection, in-house</h3>
+              <p>Each payment batch checked on the bank's own servers. Only anomalies reach a person.</p>
             </header>
             <div class="doc" aria-hidden="true">
-              <div class="doc-head"><span class="doc-title">CUSTOMER FILE</span><span class="doc-no">Ref. KYC-22-7731</span></div>
+              <div class="doc-head"><span class="doc-title">PAYMENT BATCH</span><span class="doc-no">Corp. a/c 5520 · 1,240 payments</span></div>
               <span class="line w90"></span><span class="line w70"></span><span class="line w80"></span><span class="line w60"></span>
               <span class="scan"></span>
             </div>
             <ol class="list" aria-hidden="true">
-              <li><span class="box"><i></i></span><span class="what">National ID format and checksum valid</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Tax ID linked to national ID</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Name matches across records</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Date of birth consistent</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Address verified against utility record</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Bank account holder matches</span><b class="tag">cleared</b></li>
-              <li><span class="box"><i></i></span><span class="what">Not on a sanctions list</span><b class="tag">cleared</b></li>
-              <li class="flagged"><span class="box"><i></i></span><span class="what">National ID linked to two customer files</span><b class="tag">analyst</b></li>
-              <li><span class="box"><i></i></span><span class="what">Source-of-funds document attached</span><b class="tag">cleared</b></li>
-              <li class="flagged"><span class="box"><i></i></span><span class="what">Beneficial owner differs from filing</span><b class="tag">analyst</b></li>
+              <li><span class="box"><i></i></span><span class="what">Beneficiaries match the master list</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Amounts in the usual range</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">No duplicate invoice numbers</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Dates match the approved schedule</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Approvers within their signing limits</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">Vendor tax IDs valid</span><b class="tag">cleared</b></li>
+              <li><span class="box"><i></i></span><span class="what">No blocked or sanctioned beneficiaries</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">New beneficiary paid the same day</span><b class="tag">analyst</b></li>
+              <li><span class="box"><i></i></span><span class="what">Purpose codes match the vendor</span><b class="tag">cleared</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Split just below the approval limit</span><b class="tag">analyst</b></li>
             </ol>
             <footer class="case-foot">
               <span class="counter-label">checks left for the analyst</span>
@@ -131,7 +148,7 @@
               <li><span class="box"><i></i></span><span class="what">Hearing dates consistent</span><b class="tag">cleared</b></li>
               <li><span class="box"><i></i></span><span class="what">Orders signed and attached</span><b class="tag">cleared</b></li>
               <li><span class="box"><i></i></span><span class="what">Exhibits numbered and listed</span><b class="tag">cleared</b></li>
-              <li class="flagged"><span class="box"><i></i></span><span class="what">Property already under decree in O.S. 52/2019</span><b class="tag">registry</b></li>
+              <li class="flagged"><span class="box"><i></i></span><span class="what">Same dispute already decided in O.S. 52/2019</span><b class="tag">registry</b></li>
               <li><span class="box"><i></i></span><span class="what">Prior cases between the parties linked</span><b class="tag">cleared</b></li>
               <li class="flagged"><span class="box"><i></i></span><span class="what">Appeal pending in a higher court</span><b class="tag">registry</b></li>
             </ol>
@@ -200,14 +217,13 @@
 
     <section class="section">
       <div class="wrap">
-        <h2>What it checks</h2>
+        <h2>Who it's for</h2>
         <div class="panels four">
-          <article class="panel"><h3>Land deed verification</h3><p>Parties, property schedule, stamp duty and signatures, checked against the land record.</p></article>
-          <article class="panel"><h3>Title checks</h3><p>The full chain of ownership, with every gap or break called out.</p></article>
-          <article class="panel"><h3>Encumbrance and mutation</h3><p>Open mortgages, liens and pending mutations, before the file moves on.</p></article>
-          <article class="panel"><h3>Municipal permits</h3><p>Building and trade permit applications checked against local rules and attached documents.</p></article>
+          <article class="panel"><h3>Registration and revenue offices</h3><p>Sub-registrars and land-record offices registering deeds and updating records.</p></article>
+          <article class="panel"><h3>Banks and corporates</h3><p>An in-house model on the bank's own servers that flags unusual corporate payments, without sending data to a vendor's cloud.</p></article>
+          <article class="panel"><h3>Courts and registries</h3><p>Court registries linking filings, parties and earlier cases so a case is checked once, not by a committee each time.</p></article>
+          <article class="panel"><h3>Municipal permit desks</h3><p>Building and trade permit applications checked against local rules and the attached documents.</p></article>
         </div>
-        <p class="buyers"><span class="dim">Built for</span> land registration departments · revenue offices · municipal corporations · permit desks</p>
       </div>
     </section>
 
