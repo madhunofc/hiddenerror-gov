@@ -143,7 +143,7 @@ nav a:hover { color: var(--bone); }
 .ticks li::before { content: ""; position: absolute; left: 0.2rem; top: 1.45rem; width: 10px; height: 10px; background: var(--lit); }
 .ticks strong { color: var(--bone); font-weight: 500; }
 .sig { font: 0.85rem var(--mono); color: var(--faint); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; border: 1px solid var(--rule-strong); background: var(--well); }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; border: 1px solid var(--rule-strong); background: var(--well); }
 .stats div { display: grid; align-content: start; gap: 0.5rem; padding: 1.6rem 1.5rem; border-right: 1px solid var(--rule); }
 .stats div:last-child { border-right: 0; }
 .stats .big { font-size: clamp(2rem, 4vw, 2.8rem); }
