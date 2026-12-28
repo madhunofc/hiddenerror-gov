@@ -179,6 +179,12 @@ nav a:hover { color: var(--bone); }
 .ticks li::before { content: ""; position: absolute; left: 0.2rem; top: 1.45rem; width: 10px; height: 10px; background: var(--lit); }
 .ticks strong { color: var(--bone); font-weight: 500; }
 .sig { font: 0.85rem var(--mono); color: var(--faint); }
+.board { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0 2.4rem; margin-top: 3rem; padding: 1.6rem 1.8rem; border: 1px solid var(--rule-strong); background: var(--well); }
+.board div { display: grid; gap: 0.3rem; }
+.board .big { font-size: 2.4rem; }
+.board span:not(.big) { font: 0.78rem var(--mono); color: var(--bone); letter-spacing: 0.04em; }
+.board p { margin: 0; color: var(--dim); }
+@media (max-width: 700px) { .board { grid-template-columns: auto auto; gap: 1.2rem 2rem; } .board p { grid-column: 1 / -1; } }
 .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .facts li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--rule); color: var(--dim); }
 .big { font-size: 1.6rem; letter-spacing: -0.03em; color: var(--lit); line-height: 1.1; }
@@ -199,30 +205,29 @@ nav a:hover { color: var(--bone); }
 .word { font-weight: 500; letter-spacing: -0.02em; font-size: 1.12rem; }
 
 
-/* ---------- From 10 checks to 2: three cards (CSS-only animation) ----------
+/* ---------- From 10 checks to 2: two cards (CSS-only animation) ----------
    Each check row runs one 14 s cycle, started 0.55 s after the row above it, so rows tick in order,
-   hold, then reset in order. All three cards run in step. On wide screens they sit side by side;
+   hold, then reset in order. Both cards run in step. On wide screens they sit side by side;
    below 1100px they roll from one to the next (paused on hover or focus). With reduced motion nothing
    moves: the finished state is shown and the cards scroll sideways by hand. */
 .checks .num { margin-bottom: 1rem !important; color: var(--lit); }
 .checks .lead { margin-bottom: 2.4rem; }
 
 .cases-view { overflow: hidden; border: 1px solid var(--rule-strong); }
-.cases { display: grid; grid-template-columns: repeat(3, 1fr); }
+.cases { display: grid; grid-template-columns: repeat(2, 1fr); }
 .case { display: flex; flex-direction: column; min-width: 0; background: var(--well); }
 .case { border-right: 1px solid var(--rule); }
 .case:last-child { border-right: 0; }
 .cases-note { margin: 0.8rem 0 0; font: 0.72rem var(--mono); color: var(--faint); }
 
 @media (max-width: 1100px) {
-  .cases { display: flex; width: 300%; animation: roll 27s infinite; }
-  .case { width: calc(100% / 3); border: 0 !important; }
+  .cases { display: flex; width: 200%; animation: roll 18s infinite; }
+  .case { width: 50%; border: 0 !important; }
   .cases-view:hover .cases, .cases-view:focus-within .cases { animation-play-state: paused; }
 }
 @keyframes roll {
-  0%, 30% { transform: translateX(0); }
-  33.33%, 63.33% { transform: translateX(-33.333%); }
-  66.66%, 96.66% { transform: translateX(-66.666%); }
+  0%, 45% { transform: translateX(0); }
+  50%, 95% { transform: translateX(-50%); }
   100% { transform: translateX(0); }
 }
 
